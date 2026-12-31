@@ -4,17 +4,24 @@
 This project implements a multi-step Retrieval-Augmented Generation (RAG) pipeline supporting **PDF** and **TXT** files, semantic retrieval with **ChromaDB** (default) or **FAISS**, query rewriting, document relevance grading, grounded citations, conversational memory, and explicit error handling.
 
 ## Workflow Diagram
-```mermaid
-flowchart TD
-    START([User Query + thread_id]) --> REWRITE[rewrite_query_node]
-    REWRITE --> RETRIEVE[retrieve_node]
-    RETRIEVE --> GRADE[grade_documents_node]
-    GRADE -->|Relevant docs found| GENERATE[generate_node]
-    GRADE -->|No match & retries left| REWRITE
-    GRADE -->|Irrelevant / out-of-scope| REJECT[reject_irrelevant_node]
-    GENERATE --> END([Response + Sources + History])
-    REJECT --> END
-```
+
+User Query + thread_id
+        │
+        ▼
+rewrite_query_node
+        │
+        ▼
+retrieve_node
+        │
+        ▼
+grade_documents_node
+   ├── No match & retries left ──► rewrite_query_node
+   ├── Relevant docs found ──────► generate_node
+   └── Irrelevant / out-of-scope ► reject_irrelevant_node
+                                         │
+                                         ▼
+                             Response + Sources + History
+
 
 ## Role of LangChain & LangGraph
 - **LangChain**: Document loaders (`PyPDFLoader`, `TextLoader`), `RecursiveCharacterTextSplitter`, `HuggingFaceEmbeddings`, vector store wrappers (`Chroma`, `FAISS`), prompt templates, and structured output parsers (`Pydantic`).

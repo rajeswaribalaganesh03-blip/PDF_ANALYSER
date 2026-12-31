@@ -4,7 +4,6 @@
 This project implements a multi-step Retrieval-Augmented Generation (RAG) pipeline supporting **PDF** and **TXT** files, semantic retrieval with **ChromaDB** (default) or **FAISS**, query rewriting, document relevance grading, grounded citations, conversational memory, and explicit error handling.
 
 ## Workflow Diagram
-## Workflow Diagram
 
 ```text
 User Query + thread_id
